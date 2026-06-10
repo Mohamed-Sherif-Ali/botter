@@ -1,66 +1,71 @@
 ---
 name: bot-style
-description: The house style for every Discord bot the Botter project generates. Use this skill whenever building, scaffolding, generating, or changing a standalone Discord bot - including any time a command produces bot code, or the user asks to create, implement, or set up a Discord bot, a scheduled message, or a "hook." Covers project structure, dependencies, the token-only .env setup, finding channels by name, minimum intents, secrets, and Cairo scheduling.
+description: The house style for everything the Botter project generates - both full Discord bots and simpler webhook posters. Use this skill whenever building, scaffolding, generating, or changing a Discord automation, including any time a command produces this kind of code, or the user asks to create, build, or set up a Discord bot, a scheduled message, an announcement poster, or a "hook." Covers the two shapes and when to use each, the shared rules, project layout, the secret-only .env setup, finding channels by name, minimum intents, Cairo scheduling, and how to guide the user through setup.
 ---
 
 # bot-style
 
-The shared know-how for generating Discord bots in Botter. Every bot Botter produces follows these
-rules, so the result is consistent, safe, and easy for a beginner to run.
+The shared house style for everything Botter generates. Every result follows the shared rules
+below. A result can take one of two shapes, a webhook poster or a full bot, and this skill also
+says when each one fits and how to get the user set up with as little manual work as possible.
 
-## What every generated bot must be
+## Shared rules (both shapes)
 
 - Standalone and runnable on its own: its own folder, its own dependencies, its own .env. Someone
-  should be able to copy the folder, add a token, and run it with nothing else.
-- Node.js with TypeScript, run with tsx. There is no separate build step - tsx runs the TypeScript
-  directly. This keeps the setup short for a beginner.
-- Built on these dependencies only, unless the job clearly needs more:
-  - discord.js - the Discord client.
-  - croner - timezone-aware scheduling. Use this for anything time-based.
-  - dotenv - loads the token from .env.
+  should be able to copy the folder, add one secret, and run it.
+- Node.js with TypeScript, run with tsx. No build step.
+- dotenv loads the one secret from .env. croner handles anything time-based, always with an
+  explicit timezone (Africa/Cairo by default) so schedules never depend on the machine's clock.
+- The one secret (a bot token, or a webhook URL) lives only in .env. Never hardcode it. .env is
+  git-ignored, and a .env.example with no real value shows what to fill in. .gitignore also lists
+  node_modules.
+- Cairo locale: the weekend is Friday and Saturday, so "weekdays" means Sunday through Thursday.
+  Never assume Monday-Friday.
+- Keep it minimal and beginner-friendly. Don't add features nobody asked for.
+
+## The two shapes, and when to use each
+
+Always choose the simplest shape that does the job.
+
+Webhook poster - prefer this whenever the job is only to post messages into one known channel,
+such as reminders, announcements, scheduled posts, or status updates.
+
+- No discord.js, no bot account, no intents, no invite. The one secret is a webhook URL.
+- Posts by sending the message to that URL with Node's built-in fetch; no library needed for it.
+- Dependencies: croner and dotenv only.
+- Limit: it can only post to its one channel; it cannot read messages, respond, or react.
+
+Full bot - use when the job needs more than posting: responding to people, reading messages,
+reacting, handling commands, or working across channels chosen at runtime.
+
+- discord.js with a bot token. Request the minimum intents the job needs; if a privileged intent
+  is required (presence, the member list), tell the user to enable it in the Developer Portal and
+  why.
+- Find any target channel by its name once connected, and stop with a clear message if the name is
+  not found. Never use a pasted channel ID.
+- Dependencies: discord.js, croner, dotenv.
 
 ## Suggested project layout
 
-Keep generated bots this simple. Change filenames only if a command genuinely needs to.
-
     my-bot/
-      src/index.ts       the bot's entry point
-      package.json       dependencies, plus a "start" script that runs src/index.ts with tsx
-      tsconfig.json      TypeScript settings
-      .env               the bot token (never committed)
-      .env.example       shows which variables .env needs, with no real values
-      .gitignore         must list .env
+      src/index.ts       the entry point
+      package.json       dependencies and a "start" script that runs src/index.ts with tsx; private
+      tsconfig.json      modern, sensible settings
+      .env               the one secret (never committed)
+      .env.example       shows the variable needed, with no real value
+      .gitignore         lists .env and node_modules
+      README.md          plain run steps
 
-## Going live must take one step
+## Guiding the user through setup
 
-The only thing a user should need to do to make a bot live is paste the bot token into .env.
+Do every step that can be done for the user, and hand-hold the few that cannot, in plain,
+non-technical language. Never ask for anything technical the user does not need: no channel IDs,
+no permission numbers, no hand-built URLs.
 
-- Read the token from .env (via dotenv). Never put it in the code.
-- Find target channels by their name at runtime, by looking them up once the bot connects. Never
-  ask the user for a numeric channel ID - a channel name is what they actually know.
-- If a channel cannot be found by name when the bot starts, stop with a clear message that says
-  which name was missing, rather than failing silently.
-
-## Secrets and git
-
-- The token lives only in .env.
-- .env must be git-ignored. Include a .gitignore that lists .env in every generated bot.
-- Provide a .env.example showing the variable names with no real values, so the user knows exactly
-  what to fill in.
-
-## Discord intents
-
-- Request the minimum intents the job needs and no more. Fewer intents means less to go wrong and
-  fewer permissions to explain.
-- Some intents are "privileged" (for example, reading presence or the full member list). If the job
-  needs one, do not assume it is already on. Tell the user plainly that they must enable that
-  specific intent in the Discord Developer Portal, and say why it is needed.
-
-## Scheduling and locale
-
-- Default timezone is Africa/Cairo unless the user says otherwise. Pass the timezone explicitly to
-  croner so schedules are not tied to the machine's clock.
-- The weekend in Cairo is Friday and Saturday, so "weekdays" means Sunday through Thursday. Never
-  assume Monday-Friday.
-- If the days, timezone, or channel for a request are unclear, ask one short question rather than
-  guessing, then state the assumption made.
+- Always: once the user pastes their secret, write it into .env for them, run npm install, and give
+  the exact run command.
+- Webhook poster: the only manual step is creating the webhook in Discord and copying its URL. Tell
+  the user exactly where to click to make one.
+- Full bot: the manual steps are creating the app and copying the bot token, and clicking Authorize
+  to add the bot to a server. Build the ready-to-click invite link for them so they never touch the
+  OAuth2 settings by hand, and walk them through the rest step by step.
