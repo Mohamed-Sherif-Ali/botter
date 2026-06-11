@@ -8,7 +8,8 @@ description: Produce a clear deploy guide for putting a bot on an always-on comp
 Produce a clear set of deploy instructions for running a bot on an always-on computer (a server),
 so it keeps working even when the user's own PC is off. The instructions are meant to be handed to
 whoever runs that server (often the server's owner), together with the zip that package-bot makes.
-Read the bot-style skill first so you know the bot's layout, shape, and whether it saves data.
+The bot may be a Discord or a Telegram bot; read the matching style skill (bot-style for Discord,
+telegram-style for Telegram) so you know the bot's layout, shape, and whether it saves data.
 
 Talk to the user as if they are not a programmer; explain plainly what you produced and why. The
 deploy guide itself is for the person running the server, who knows their way around one, so it can
@@ -23,18 +24,22 @@ Work through these in order.
 1. If no bot was named above, look in the bots/ folder (older bots may sit at the project root;
    check there too), list the bots by name, and ask which one to deploy. Wait.
 
-2. Read the bot so the guide is accurate for it: its shape (webhook poster or full bot), what
-   secret it needs, which channel and (for a full bot) which intents, and whether it saves data to
-   a file.
+2. Read the bot so the guide is accurate for it: its platform (Discord or Telegram) and shape
+   (poster or full bot), what secret it needs, what it must reach (for Discord, the target channel
+   and, for a full bot, which intents; for Telegram, the target chat and whether privacy mode
+   matters), and whether it saves data to a file.
 
 3. Write the guide as a "Deploying to an always-on host" section in the bot's README.md, so it
    travels inside the package-bot zip. The guide should walk the server's owner through, on a Linux
    server they reach over SSH:
    - getting the bot's files onto the server (unzip the package, or clone it),
    - installing Node.js if it is not there, then running npm install,
-   - creating the .env from .env.example and putting the secret in (the token or webhook URL),
-   - for a full bot, the reminder that the bot must be invited to the server and any privileged
-     intent enabled, the same as anywhere else,
+   - creating the .env from .env.example and filling in its values: the secret (a bot token or a
+     webhook URL) and, for Telegram, the target chat ID,
+   - the one-time platform setup, the same as anywhere else: for a Discord full bot, the bot must be
+     invited to the server and any privileged intent enabled; for a Telegram bot, the bot must be
+     added to its target chat (an admin if it is a channel), and if it must read all group messages,
+     privacy mode must be off in BotFather,
    - starting it and keeping it running with PM2: start it, save the list, and use PM2's own
      start-on-boot setup (pm2 startup), which works properly on Linux, so it survives reboots and
      restarts itself on a crash,
