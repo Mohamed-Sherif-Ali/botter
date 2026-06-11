@@ -42,10 +42,11 @@ Work through these in order.
    short message when no clarifying question is needed. Either way, do not create any files until
    both the shape and the name are confirmed.
 
-5. Create a folder with the confirmed name in the current directory and build the project inside
-   it, following bot-style for the chosen shape (files, dependencies, the secret-only .env, minimum
-   intents for a bot, croner with the Africa/Cairo timezone for scheduling). Never hardcode the
-   secret.
+5. Create the project at bots/<name> inside the Botter project, where <name> is the confirmed name,
+   so every generated bot is grouped in one place and kept out of Botter's git history. Build the
+   project inside that folder, following bot-style for the chosen shape (files, dependencies, the
+   secret-only .env, minimum intents for a bot, croner with the Africa/Cairo timezone for
+   scheduling). Never hardcode the secret.
 
 6. Run npm install inside the folder so it is ready.
 

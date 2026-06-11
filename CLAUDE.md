@@ -56,3 +56,4 @@ Two kinds of skill have appeared so far:
 - CLAUDE.md - this file, the standing context.
 - .claude/skills/ - skills, one per folder, each containing a SKILL.md.
 - tools/ - where tools and integrations go; added only when a skill needs one.
+- bots/ - where generated bots are created, one folder each. Kept out of Botter's git history; each bot is standalone and can be moved elsewhere.
