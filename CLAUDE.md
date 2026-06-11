@@ -33,9 +33,10 @@ Every name (skills, tools, files) must be clear and easy to write and remember:
 
 Every Discord bot Botter generates follows one shared house style, which lives in the bot-style
 skill so other skills can reuse it instead of repeating it. In short, each generated bot is
-standalone, written in TypeScript and run with tsx (no build step), needs only a bot token in .env
-to go live, finds its channels by name, uses the minimum Discord intents, and keeps secrets out of
-git. See the bot-style skill for the full rules.
+standalone, written in TypeScript and run with tsx (no build step), and keeps its one secret, a bot
+token or a webhook URL, in .env and out of git. Bots come in two shapes: a simple webhook poster
+for send-only jobs, and a full bot for anything interactive. See the bot-style skill for both
+shapes and the full rules.
 
 ## Skills and commands
 
