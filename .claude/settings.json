@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["Bash(mkdir:*)", "Bash(npm install:*)"],
+    "deny": ["Bash(rm:*)", "Bash(sudo:*)"]
+  }
+}
