@@ -5,8 +5,9 @@ description: Run a bot once, right now, so the user can see it work without wait
 
 # test-bot
 
-Let the user see a bot work right now, without waiting for its scheduled time. Read the bot-style
-skill first so you know how the bot is built.
+Let the user see a bot work right now, without waiting for its scheduled time. Read the matching
+style skill (bot-style for Discord, telegram-style for Telegram) first so you know how the bot is
+built.
 
 Talk to the user as if they are not a programmer. Use plain language.
 
@@ -23,9 +24,10 @@ Work through these in order.
    missing, say what, and stop. If the bot is plainly broken rather than just untested, check-bot
    is the better tool.
 
-3. Run the bot and watch its startup. Confirm in plain language that it starts cleanly: it logs in
-   or connects, finds the channel it needs, sets up its schedule, and shows no errors. This alone
-   proves the setup is sound and it will work when its real time comes.
+3. Run the bot and watch its startup. Confirm in plain language that it starts cleanly: it loads
+   its secret, connects or gets ready to send, can reach its target channel or chat, sets up its
+   schedule, and shows no errors. This alone proves the setup is sound and it will work when its
+   real time comes.
 
 4. To let the user see the actual action now (the post, the report), fire it once immediately. Do
    this without permanently changing the bot: trigger the action a single time for this test, and

@@ -1,15 +1,18 @@
 ---
 name: bot-style
-description: The house style for everything the Botter project generates - both full Discord bots and simpler webhook posters. Use this skill whenever building, scaffolding, generating, or changing a Discord automation, including any time a command produces this kind of code, or the user asks to create, build, or set up a Discord bot, a scheduled message, an announcement poster, or a "hook." Covers the two shapes and when to use each, the shared rules, project layout, the secret-only .env setup, finding channels by name, minimum intents, Cairo scheduling, and how to guide the user through setup.
+description: The house style for Discord bots, and the home of the shared rules every Botter bot follows. Use this skill whenever building, scaffolding, generating, or changing a Discord automation: a Discord bot, a Discord webhook poster, or a scheduled Discord message or announcement. Covers the shared rules (standalone layout, TypeScript with tsx, the secret-only .env, Cairo scheduling, saving data), the two Discord shapes and when to use each, finding channels by name, minimum intents, and how to guide Discord setup. For Telegram bots, telegram-style applies and builds on these shared rules.
 ---
 
 # bot-style
 
-The shared house style for everything Botter generates. Every result follows the shared rules
-below. A result can take one of two shapes, a webhook poster or a full bot, and this skill also
-says when each one fits and how to get the user set up with as little manual work as possible.
+The house style for Discord bots, and the place the shared rules live. The shared rules below apply
+to every Botter bot, Discord or Telegram; the rest of this skill (the two shapes, finding channels
+by name, intents, and Discord setup) is specific to Discord. Telegram bots follow telegram-style,
+which builds on these same shared rules. A Discord result can take one of two shapes, a webhook
+poster or a full bot, and this skill also says when each one fits and how to get the user set up
+with as little manual work as possible.
 
-## Shared rules (both shapes)
+## Shared rules (every bot, Discord or Telegram)
 
 - Standalone and runnable on its own: its own folder, its own dependencies, its own .env. Someone
   should be able to copy the folder, add one secret, and run it.
