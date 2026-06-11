@@ -23,10 +23,11 @@ Work through these in order.
    package.json, tsconfig.json, .env.example, the README, and .gitignore. Leave out three things:
    - the .env file, because it holds the secret token and a secret must never travel in a zip,
    - the node_modules folder, because the recipient reinstalls it,
-   - any runtime files the bot created while running (logs, saved tallies, or other state), because
-     the recipient should start fresh.
-     A plain zip would include everything in the folder, so build the file list deliberately rather
-     than zipping the whole folder as-is.
+
+- any runtime files the bot created while running (logs, saved tallies, or other state), because
+  the recipient should start fresh.
+  A plain zip would include everything in the folder, so build the file list deliberately rather
+  than zipping the whole folder as-is.
 
 3. Put the zip in a dist/ folder inside the project (create the folder if needed), named after the
    bot, and tell the user the exact path to it.
