@@ -3,5 +3,20 @@
     "defaultMode": "acceptEdits",
     "allow": ["Bash(mkdir:*)", "Bash(npm install:*)"],
     "deny": ["Bash(rm:*)", "Bash(sudo:*)"]
+  },
+
+  "hooks": {
+    "SessionEnd": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node tools/usage-logger.mjs",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
   }
 }
