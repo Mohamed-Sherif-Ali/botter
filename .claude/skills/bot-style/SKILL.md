@@ -56,6 +56,26 @@ reacting, handling commands, or working across channels chosen at runtime.
       .gitignore         lists .env and node_modules
       README.md          plain run steps
 
+## Saving data, and being host-ready
+
+Some bots accumulate data while they run: a tracker counting time, a counter, a leaderboard. That
+data lives only in memory, so a crash, a reboot, or a move to a host would wipe it. If a bot
+remembers anything across time, it must save that data to a file and load it again on startup.
+
+- Keep the data in a simple JSON file inside the bot's folder (for example, data.json). Load it when
+  the bot starts, and save it whenever it meaningfully changes and right after producing any
+  scheduled report.
+- Write saves safely: write to a temporary file, then replace the real one, so a crash mid-save
+  cannot corrupt the data.
+- This file is the bot's own data, not a secret, but it should not be committed or shared. List it
+  in the bot's .gitignore, and leave it out when packaging the bot so the recipient starts fresh.
+- On startup, carry on cleanly from whatever state was loaded, and account for anything already in
+  progress (for example, members already sitting in a voice channel when the bot starts).
+
+This is also what makes a bot host-ready: together with the standalone layout, the secret-only .env,
+and an explicit timezone, a bot that saves and reloads its data can move to an always-on host and
+survive restarts there without losing anything.
+
 ## Guiding the user through setup
 
 Do every step that can be done for the user, and hand-hold the few that cannot, in plain,
