@@ -18,6 +18,9 @@ The user's description of the job:
 
 $ARGUMENTS
 
+The description may be given directly, or as a file (a path or an @mention). If it points to a file,
+read that file and use its contents as the description.
+
 Work through these in order.
 
 1. If no description was given above, ask the user in one plain sentence what they want the
