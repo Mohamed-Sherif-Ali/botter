@@ -49,11 +49,11 @@ Bots come in two shapes:
 - A poster, for send-only jobs like posting a scheduled message or announcement.
 - A full bot, for anything interactive or that needs to read what's happening.
 
-And they target one of two platforms, Discord or Telegram. The shared conventions are the same
-either way; each platform's specifics (how it's created, how it reaches its target, how setup works)
-live in its own style skill, bot-style for Discord and telegram-style for Telegram. Generated bots
-are created under `bots/`, one folder each, and kept out of Botter's own git history so they stay
-separate and movable.
+And they target one of two platforms, Discord or Telegram. The shared conventions live in a base
+style, bot-style, and each platform's specifics (how it's created, how it reaches its target, how
+setup works) live in its own style skill that builds on it: discord-style for Discord and
+telegram-style for Telegram. Generated bots are created under `bots/`, one folder each, and kept out
+of Botter's own git history so they stay separate and movable.
 
 ## Running and handing off
 

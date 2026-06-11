@@ -31,15 +31,15 @@ Every name (skills, tools, files) must be clear and easy to write and remember:
 
 ## What Botter produces
 
-Every bot Botter generates follows one shared house style. The shared rules live in the bot-style
-skill so other skills can reuse them instead of repeating them. In short, each generated bot is
-standalone, written in TypeScript and run with tsx (no build step), and keeps its one secret, a bot
-token or a webhook URL, in .env and out of git.
+Every bot Botter generates follows one shared house style. The rules common to all bots live in the
+bot-style skill, the shared base, so nothing is repeated. In short, each generated bot is standalone,
+written in TypeScript and run with tsx (no build step), and keeps its one secret, a bot token or a
+webhook URL, in .env and out of git.
 
 Bots come in two shapes: a simple send-only poster, and a full bot for anything interactive. And
-they can target two platforms: Discord or Telegram. The shared rules are the same for both; each
-platform's specifics live in its own style skill, bot-style for Discord and telegram-style for
-Telegram. See those skills for the full rules.
+they can target two platforms: Discord or Telegram. Each platform has its own style skill that builds
+on the bot-style base: discord-style for Discord and telegram-style for Telegram. See those skills
+for the full rules.
 
 ## Skills and commands
 
@@ -50,8 +50,9 @@ not use the older .claude/commands/ folder.
 
 Two kinds of skill have appeared so far:
 
-- Reference skills hold shared know-how and are pulled in automatically, never typed. Examples:
-  bot-style and telegram-style, the two platform house styles.
+- Reference skills hold shared know-how and are pulled in automatically, never typed. There are
+  three: bot-style, the shared base, and the two platform styles that build on it, discord-style and
+  telegram-style.
 - Action skills do a job and are run by name as a slash command. Example: make-bot, run as
   /make-bot.
 
