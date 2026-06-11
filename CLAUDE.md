@@ -1,8 +1,8 @@
 # Botter
 
-Botter is a Claude Code project for building Discord bots. Claude Code is the engine; Botter does
-not build its own. Botter adds the skills, tools, and conventions that turn Claude Code into a
-focused Discord-bot builder.
+Botter is a Claude Code project for building Discord and Telegram bots. Claude Code is the engine;
+Botter does not build its own. Botter adds the skills, tools, and conventions that turn Claude Code
+into a focused bot builder.
 
 ## How we work
 
@@ -31,12 +31,15 @@ Every name (skills, tools, files) must be clear and easy to write and remember:
 
 ## What Botter produces
 
-Every Discord bot Botter generates follows one shared house style, which lives in the bot-style
-skill so other skills can reuse it instead of repeating it. In short, each generated bot is
+Every bot Botter generates follows one shared house style. The shared rules live in the bot-style
+skill so other skills can reuse them instead of repeating them. In short, each generated bot is
 standalone, written in TypeScript and run with tsx (no build step), and keeps its one secret, a bot
-token or a webhook URL, in .env and out of git. Bots come in two shapes: a simple webhook poster
-for send-only jobs, and a full bot for anything interactive. See the bot-style skill for both
-shapes and the full rules.
+token or a webhook URL, in .env and out of git.
+
+Bots come in two shapes: a simple send-only poster, and a full bot for anything interactive. And
+they can target two platforms: Discord or Telegram. The shared rules are the same for both; each
+platform's specifics live in its own style skill, bot-style for Discord and telegram-style for
+Telegram. See those skills for the full rules.
 
 ## Skills and commands
 
@@ -47,8 +50,8 @@ not use the older .claude/commands/ folder.
 
 Two kinds of skill have appeared so far:
 
-- Reference skills hold shared know-how and are pulled in automatically, never typed. Example:
-  bot-style.
+- Reference skills hold shared know-how and are pulled in automatically, never typed. Examples:
+  bot-style and telegram-style, the two platform house styles.
 - Action skills do a job and are run by name as a slash command. Example: make-bot, run as
   /make-bot.
 

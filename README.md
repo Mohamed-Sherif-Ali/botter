@@ -1,8 +1,8 @@
 # Botter
 
-Botter is a Claude Code project that turns Claude Code into a focused builder for Discord bots. You
-describe the bot you want in plain language, and Botter's skills handle building it, setting it up,
-running it, and packaging it to hand off.
+Botter is a Claude Code project that turns Claude Code into a focused builder for Discord and
+Telegram bots. You describe the bot you want in plain language, and Botter's skills handle building
+it, setting it up, running it, and packaging it to hand off.
 
 It's aimed at someone who isn't a seasoned developer. You don't write the bot code yourself; you
 talk to Claude Code, and Botter supplies the know-how and conventions so the bots come out
@@ -13,7 +13,9 @@ consistent and easy to run.
 - Claude Code, with the VS Code extension. This is the engine Botter runs on.
 - Node.js, to install dependencies and run the bots it creates.
 - Git, for saving your work.
-- A Discord account, and for full bots, the ability to add a bot to the server you're targeting.
+- An account on whichever platform you're targeting. For Discord, you'll create bots or webhooks in
+  Discord; for Telegram, you'll create bots by chatting with BotFather. Botter walks you through
+  either.
 
 Botter is set up for Windows (PowerShell and VS Code) and assumes the Africa/Cairo timezone, where
 the weekend is Friday and Saturday, so "weekdays" means Sunday through Thursday. Tell it otherwise
@@ -28,8 +30,8 @@ reach the same place.
 
 The two commands to remember:
 
-- `/make-bot` creates a new bot from a plain description. It asks anything it needs, builds the bot,
-  installs it, and walks you through getting it live.
+- `/make-bot` creates a new bot from a plain description. It asks which platform if it's not clear,
+  builds the bot, installs it, and walks you through getting it live.
 - `/skills` lists every skill with a plain-language summary of what it does. It reads the skills as
   they are right now, so it's always the current, complete menu.
 
@@ -44,13 +46,14 @@ stays out of git.
 
 Bots come in two shapes:
 
-- A webhook poster, for send-only jobs like posting a scheduled message. Simple, no bot account
-  needed.
-- A full bot, for anything interactive or that needs to read what's happening in a server.
+- A poster, for send-only jobs like posting a scheduled message or announcement.
+- A full bot, for anything interactive or that needs to read what's happening.
 
-The bot-style skill holds the full house style both shapes follow. Generated bots are created under
-`bots/`, one folder each, and kept out of Botter's own git history so they stay separate and
-movable.
+And they target one of two platforms, Discord or Telegram. The shared conventions are the same
+either way; each platform's specifics (how it's created, how it reaches its target, how setup works)
+live in its own style skill, bot-style for Discord and telegram-style for Telegram. Generated bots
+are created under `bots/`, one folder each, and kept out of Botter's own git history so they stay
+separate and movable.
 
 ## Running and handing off
 
