@@ -6,7 +6,7 @@ description: Change an existing Discord or Telegram automation from a plain-Engl
 # edit-bot
 
 Change a bot the user already made, from a plain-English description. The bot may be a Discord or a
-Telegram bot; once you know which, read the matching style skill (bot-style for Discord,
+Telegram bot; once you know which, read the matching style skill (discord-style for Discord,
 telegram-style for Telegram) and keep every convention it sets. Read it before changing anything.
 
 Talk to the user as if they are not a programmer. Use plain language and never ask for anything

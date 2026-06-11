@@ -6,10 +6,11 @@ description: Generate a Discord or Telegram automation from a plain-English desc
 # make-bot
 
 Generate a Discord or Telegram automation from the user's plain-English description. Botter builds
-for both platforms, and each has its own house style: read bot-style for Discord and telegram-style
-for Telegram. Read the matching style skill once the platform is settled, and follow it throughout.
-Both styles share the same rules (standalone folder, TypeScript run with tsx, the secret-only .env,
-save-to-file, Cairo scheduling) and the same two shapes: a send-only poster and a full bot.
+for both platforms, and each has its own house style: read discord-style for Discord and
+telegram-style for Telegram. Read the matching style skill once the platform is settled, and follow
+it throughout. Both build on the same shared base in bot-style (standalone folder, TypeScript run
+with tsx, the secret-only .env, save-to-file, Cairo scheduling), and offer the same two shapes: a
+send-only poster and a full bot.
 
 Talk to the user as if they are not a programmer. Use plain language, explain why when it helps,
 and never ask for anything technical they do not need (no IDs, no permission numbers, no
@@ -28,7 +29,8 @@ Work through these in order.
 2. Settle the platform: Discord or Telegram. If the user said which, use it. If the request makes
    it obvious (it names a Discord server or channel, or a Telegram chat), use that and say which
    you picked. Otherwise ask one short question - Discord or Telegram - and wait. Once it is
-   settled, read that platform's style skill (bot-style or telegram-style) and follow it from here.
+   settled, read that platform's style skill (discord-style or telegram-style) and follow it from
+   here.
 
 3. Make sure you understand the job. If something essential is genuinely unclear - which channel or
    chat, what to say, which days, what time, or the timezone - ask one short, plain question and

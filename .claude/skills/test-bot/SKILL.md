@@ -6,7 +6,7 @@ description: Run a bot once, right now, so the user can see it work without wait
 # test-bot
 
 Let the user see a bot work right now, without waiting for its scheduled time. Read the matching
-style skill (bot-style for Discord, telegram-style for Telegram) first so you know how the bot is
+style skill (discord-style for Discord, telegram-style for Telegram) first so you know how the bot is
 built.
 
 Talk to the user as if they are not a programmer. Use plain language.

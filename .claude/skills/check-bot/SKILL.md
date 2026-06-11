@@ -6,7 +6,7 @@ description: Figure out why a bot is not working and tell the user, in plain lan
 # check-bot
 
 Work out why a bot is not behaving and explain the fix in plain words. The bot may be a Discord or a
-Telegram bot; read the matching style skill (bot-style for Discord, telegram-style for Telegram)
+Telegram bot; read the matching style skill (discord-style for Discord, telegram-style for Telegram)
 once you know which, so you know what a correct setup looks like.
 
 Talk to the user as if they are not a programmer. Translate any error into plain language; never

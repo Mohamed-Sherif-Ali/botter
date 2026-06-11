@@ -8,7 +8,7 @@ description: Produce a clear deploy guide for putting a bot on an always-on comp
 Produce a clear set of deploy instructions for running a bot on an always-on computer (a server),
 so it keeps working even when the user's own PC is off. The instructions are meant to be handed to
 whoever runs that server (often the server's owner), together with the zip that package-bot makes.
-The bot may be a Discord or a Telegram bot; read the matching style skill (bot-style for Discord,
+The bot may be a Discord or a Telegram bot; read the matching style skill (discord-style for Discord,
 telegram-style for Telegram) so you know the bot's layout, shape, and whether it saves data.
 
 Talk to the user as if they are not a programmer; explain plainly what you produced and why. The

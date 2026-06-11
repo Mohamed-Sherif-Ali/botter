@@ -6,7 +6,7 @@ description: Replace a bot's token or webhook URL safely, whether it leaked or y
 # rotate-secret
 
 Replace a bot's one secret safely and make sure the old one can no longer be used. The bot may be a
-Discord or a Telegram bot; read the matching style skill (bot-style for Discord, telegram-style for
+Discord or a Telegram bot; read the matching style skill (discord-style for Discord, telegram-style for
 Telegram) once you know which, so you know what kind of secret it uses.
 
 Talk to the user as if they are not a programmer. Use plain language. Never print or repeat the

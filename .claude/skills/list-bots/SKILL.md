@@ -6,7 +6,7 @@ description: Show an overview of every bot the user has made. Use this when the 
 # list-bots
 
 Give the user a quick, plain overview of the bots they have made, across both Discord and Telegram.
-Read the bot-style and telegram-style skills if you need help recognizing the shapes.
+Read the discord-style and telegram-style skills if you need help recognizing the shapes.
 
 Talk to the user as if they are not a programmer. Use plain language.
 

@@ -6,7 +6,7 @@ description: Remove a Discord or Telegram automation the user made, cleanly and 
 # remove-bot
 
 Remove a bot the user made, and make sure nothing risky is left behind. The bot may be a Discord or
-a Telegram bot; read the matching style skill (bot-style for Discord, telegram-style for Telegram)
+a Telegram bot; read the matching style skill (discord-style for Discord, telegram-style for Telegram)
 once you know which, because you need its platform and shape to clean it up properly.
 
 Talk to the user as if they are not a programmer. Use plain language.
