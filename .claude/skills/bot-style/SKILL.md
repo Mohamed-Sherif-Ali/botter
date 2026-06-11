@@ -1,52 +1,40 @@
 ---
 name: bot-style
-description: The house style for Discord bots, and the home of the shared rules every Botter bot follows. Use this skill whenever building, scaffolding, generating, or changing a Discord automation: a Discord bot, a Discord webhook poster, or a scheduled Discord message or announcement. Covers the shared rules (standalone layout, TypeScript with tsx, the secret-only .env, Cairo scheduling, saving data), the two Discord shapes and when to use each, finding channels by name, minimum intents, and how to guide Discord setup. For Telegram bots, telegram-style applies and builds on these shared rules.
+description: The shared base style every Botter bot follows, on any platform. The platform style skills (discord-style and telegram-style) build on this; read it first for the rules common to all bots. Covers the standalone layout, TypeScript with tsx, the secret-only .env, Cairo scheduling, saving data to be host-ready, and the two shapes (a send-only poster and a full bot) with when to use each.
 ---
 
 # bot-style
 
-The house style for Discord bots, and the place the shared rules live. The shared rules below apply
-to every Botter bot, Discord or Telegram; the rest of this skill (the two shapes, finding channels
-by name, intents, and Discord setup) is specific to Discord. Telegram bots follow telegram-style,
-which builds on these same shared rules. A Discord result can take one of two shapes, a webhook
-poster or a full bot, and this skill also says when each one fits and how to get the user set up
-with as little manual work as possible.
+The shared base style for every bot Botter generates, whatever the platform. These are the rules
+common to all bots. Each platform then has its own style skill that builds on this one: discord-style
+for Discord and telegram-style for Telegram. Read this skill for the shared rules, then read the
+matching platform skill for the specifics.
 
-## Shared rules (every bot, Discord or Telegram)
+## Shared rules (every bot)
 
 - Standalone and runnable on its own: its own folder, its own dependencies, its own .env. Someone
   should be able to copy the folder, add one secret, and run it.
 - Node.js with TypeScript, run with tsx. No build step.
 - dotenv loads the one secret from .env. croner handles anything time-based, always with an
   explicit timezone (Africa/Cairo by default) so schedules never depend on the machine's clock.
-- The one secret (a bot token, or a webhook URL) lives only in .env. Never hardcode it. .env is
-  git-ignored, and a .env.example with no real value shows what to fill in. .gitignore also lists
-  node_modules.
+- The one secret lives only in .env. Never hardcode it. .env is git-ignored, and a .env.example with
+  no real value shows what to fill in. .gitignore also lists node_modules.
 - Cairo locale: the weekend is Friday and Saturday, so "weekdays" means Sunday through Thursday.
   Never assume Monday-Friday.
 - Keep it minimal and beginner-friendly. Don't add features nobody asked for.
 
 ## The two shapes, and when to use each
 
-Always choose the simplest shape that does the job.
+Every bot takes one of two shapes. Always choose the simplest that does the job. The platform style
+skill says how each shape is actually built; this is just the choice between them.
 
-Webhook poster - prefer this whenever the job is only to post messages into one known channel,
-such as reminders, announcements, scheduled posts, or status updates.
+- Poster - a send-only job: it only posts messages, such as reminders, announcements, scheduled
+  posts, or status updates. Simpler, and all most bots need. It cannot read, respond, or react.
+- Full bot - use when the job needs more than posting: responding to people, reading messages,
+  reacting, handling commands, or working across more than one place at runtime.
 
-- No discord.js, no bot account, no intents, no invite. The one secret is a webhook URL.
-- Posts by sending the message to that URL with Node's built-in fetch; no library needed for it.
-- Dependencies: croner and dotenv only.
-- Limit: it can only post to its one channel; it cannot read messages, respond, or react.
-
-Full bot - use when the job needs more than posting: responding to people, reading messages,
-reacting, handling commands, or working across channels chosen at runtime.
-
-- discord.js with a bot token. Request the minimum intents the job needs; if a privileged intent
-  is required (presence, the member list), tell the user to enable it in the Developer Portal and
-  why.
-- Find any target channel by its name once connected, and stop with a clear message if the name is
-  not found. Never use a pasted channel ID.
-- Dependencies: discord.js, croner, dotenv.
+Rule of thumb: if the job is only sending messages, use the poster; if it must listen, use the full
+bot.
 
 ## Suggested project layout
 
@@ -81,14 +69,8 @@ survive restarts there without losing anything.
 
 ## Guiding the user through setup
 
-Do every step that can be done for the user, and hand-hold the few that cannot, in plain,
-non-technical language. Never ask for anything technical the user does not need: no channel IDs,
-no permission numbers, no hand-built URLs.
-
-- Always: once the user pastes their secret, write it into .env for them, run npm install, and give
-  the exact run command.
-- Webhook poster: the only manual step is creating the webhook in Discord and copying its URL. Tell
-  the user exactly where to click to make one.
-- Full bot: the manual steps are creating the app and copying the bot token, and clicking Authorize
-  to add the bot to a server. Build the ready-to-click invite link for them so they never touch the
-  OAuth2 settings by hand, and walk them through the rest step by step.
+Whatever the platform, do every step that can be done for the user, and hand-hold the few that
+cannot, in plain, non-technical language. Never ask for anything technical the user does not need:
+no IDs, no permission numbers, no hand-built URLs. Always, once the user pastes their secret, write
+it into .env for them, run npm install, and give the exact run command. The platform style skill
+covers the platform-specific setup steps.

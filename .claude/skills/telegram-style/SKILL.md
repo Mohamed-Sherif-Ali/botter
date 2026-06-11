@@ -5,7 +5,7 @@ description: The house style for Telegram bots. Pulled in automatically whenever
 
 # telegram-style
 
-This is the Telegram counterpart to the bot-style skill. Everything in bot-style still applies: the
+This is the Telegram house style, the counterpart to discord-style, building on the shared base in bot-style. Everything in bot-style still applies: the
 bot is standalone in its own folder, written in TypeScript and run with tsx, keeps its one secret in
 .env and out of git, saves any data it needs to a file so it can run on a host, and uses croner for
 scheduling. This skill only covers what is different about Telegram. Where the two ever disagree,
