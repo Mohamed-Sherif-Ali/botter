@@ -71,8 +71,8 @@ Once a bot works, Botter can keep it running and share it:
   with `CLAUDE.md`.
 - `README.md` — this file, for humans opening the project. `GETTING_STARTED.md` is the five-minute
   first-bot walkthrough, and `TEST_CHECKLIST.md` checks Botter end to end.
-- `.claude/skills/` — the skills, one folder each, every one containing a `SKILL.md`. `.agents/skills/`
-  mirrors them for the `AGENTS.md` engines.
+- `.claude/skills/` — the skills, one folder each, every one containing a `SKILL.md`. Claude Code and
+  the `AGENTS.md` engines share these.
 - `tools/` — small helper tools, added only when a skill needs one.
 - `requests/` — plain-English descriptions of the bots to build.
 - `bots/` — where generated bots are created. Kept out of git.

@@ -44,9 +44,9 @@ for the full rules.
 ## Skills and commands
 
 Botter uses skills for everything. A skill is a folder with a SKILL.md inside it. The skills live in
-.claude/skills/, their source of truth, and are mirrored in .agents/skills/ for engines that read
-AGENTS.md. Each one can be run by name as a slash command and can also be used automatically when it
-fits the situation.
+.claude/skills/, one folder each. Each one can be run by name as a slash command and can also be used
+automatically when it fits the situation. The SKILL.md files are engine-neutral, so Claude Code and
+any agent that reads AGENTS.md use the same skills from this one folder.
 
 Two kinds of skill have appeared so far:
 
@@ -62,8 +62,8 @@ Two kinds of skill have appeared so far:
 - CLAUDE.md - the same context for Claude Code. Keep the two files in step.
 - README.md - the human-facing overview. GETTING_STARTED.md is the five-minute first-bot walkthrough,
   and TEST_CHECKLIST.md is the end-to-end check that Botter works.
-- .claude/skills/ - the skills, one per folder, each containing a SKILL.md. This is the source of
-  truth. .agents/skills/ mirrors it for the AGENTS.md engines; change a skill there, then mirror it.
+- .claude/skills/ - the skills, one per folder, each containing a SKILL.md. Claude Code and the
+  AGENTS.md engines all read these same skills.
 - .claude/settings.json - project settings and the SessionEnd hook that runs the usage logger.
 - tools/ - where tools and integrations go; added only when a skill needs one (currently the usage
   logger).
