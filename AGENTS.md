@@ -43,10 +43,10 @@ for the full rules.
 
 ## Skills and commands
 
-Botter uses skills for everything. A skill is a folder under .Codex/skills/ with a SKILL.md inside
-it. Skills are the current Codex format: each one can be run by name as a slash command and
-can also be used automatically by Codex when it fits the situation. Because of that, Botter does
-not use the older .Codex/commands/ folder.
+Botter uses skills for everything. A skill is a folder with a SKILL.md inside it. The skills live in
+.claude/skills/, their source of truth, and are mirrored in .agents/skills/ for engines that read
+AGENTS.md. Each one can be run by name as a slash command and can also be used automatically when it
+fits the situation.
 
 Two kinds of skill have appeared so far:
 
@@ -58,7 +58,16 @@ Two kinds of skill have appeared so far:
 
 ## Project layout
 
-- AGENTS.md - this file, the standing context.
-- .Codex/skills/ - skills, one per folder, each containing a SKILL.md.
-- tools/ - where tools and integrations go; added only when a skill needs one.
-- bots/ - where generated bots are created, one folder each. Kept out of Botter's git history; each bot is standalone and can be moved elsewhere.
+- AGENTS.md - this file, the standing context for agents that read AGENTS.md (for example, Codex).
+- CLAUDE.md - the same context for Claude Code. Keep the two files in step.
+- README.md - the human-facing overview. GETTING_STARTED.md is the five-minute first-bot walkthrough,
+  and TEST_CHECKLIST.md is the end-to-end check that Botter works.
+- .claude/skills/ - the skills, one per folder, each containing a SKILL.md. This is the source of
+  truth. .agents/skills/ mirrors it for the AGENTS.md engines; change a skill there, then mirror it.
+- .claude/settings.json - project settings and the SessionEnd hook that runs the usage logger.
+- tools/ - where tools and integrations go; added only when a skill needs one (currently the usage
+  logger).
+- requests/ - plain-English descriptions of bots to build, kept as a record of what was asked for.
+- bots/ - where generated bots are created, one folder each. Kept out of Botter's git history; each
+  bot is standalone and can be moved elsewhere.
+- dist/ - throwaway zips from package-bot. Kept out of git.

@@ -67,9 +67,14 @@ Once a bot works, Botter can keep it running and share it:
 ## Project layout
 
 - `CLAUDE.md` — the standing context Claude Code reads first. It describes how the project works.
-- `README.md` — this file, for humans opening the project.
-- `.claude/skills/` — the skills, one folder each, every one containing a `SKILL.md`.
+- `AGENTS.md` — the same context for agents that read `AGENTS.md` (for example, Codex), kept in step
+  with `CLAUDE.md`.
+- `README.md` — this file, for humans opening the project. `GETTING_STARTED.md` is the five-minute
+  first-bot walkthrough, and `TEST_CHECKLIST.md` checks Botter end to end.
+- `.claude/skills/` — the skills, one folder each, every one containing a `SKILL.md`. `.agents/skills/`
+  mirrors them for the `AGENTS.md` engines.
 - `tools/` — small helper tools, added only when a skill needs one.
+- `requests/` — plain-English descriptions of the bots to build.
 - `bots/` — where generated bots are created. Kept out of git.
 
 ## How the project grows
@@ -77,3 +82,7 @@ Once a bot works, Botter can keep it running and share it:
 Botter is built lean and one change at a time. Skills are added when there's a real need for them,
 not ahead of time, and each change is explained plainly, tested if it can be, and committed before
 moving on. CLAUDE.md holds the full working rules.
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).

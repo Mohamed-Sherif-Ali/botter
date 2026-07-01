@@ -6,7 +6,7 @@ description: List all of Botter's skills with a plain-language summary of what e
 # skills
 
 Give the user a clear, plain-language menu of everything Botter can do. Read each skill in the
-.Codex/skills/ folder so the list is always current and never goes stale as skills are added or
+.agents/skills/ folder so the list is always current and never goes stale as skills are added or
 changed.
 
 Talk to the user as if they are not a programmer. Use plain language.
@@ -15,7 +15,7 @@ $ARGUMENTS
 
 Work through these in order.
 
-1. Read every SKILL.md in the .Codex/skills/ folder. From each, take its name and turn its
+1. Read every SKILL.md in the .agents/skills/ folder. From each, take its name and turn its
    description into one short, plain sentence about what it does and when you would use it. Do not
    paste the raw description; say it the way you would explain it to a beginner.
 

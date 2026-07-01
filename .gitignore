@@ -1,3 +1,9 @@
+# Local Claude Code settings (machine paths and allow-rules; may hold secrets, never commit)
+.claude/settings.local.json
+
+# Session usage logs written by tools/usage-logger.mjs
 .claude/logs/
+
+# Generated bots and packaged zips (each bot is standalone and kept out of Botter's history)
 bots/
 dist/
