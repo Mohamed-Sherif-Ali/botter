@@ -1,0 +1,21 @@
+# gitleaks config for botter.
+#
+# Extends the default gitleaks ruleset with a Telegram bot-token rule that (unlike the
+# built-in one) matches tokens containing '-' and '_'. Added after SEC-001: a real
+# Telegram token in .claude/settings.local.json evaded the default rule because its
+# secret half contained dashes. Real BotFather tokens routinely contain '-'/'_'.
+title = "botter gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "telegram-bot-token-dash-safe"
+description = "Telegram Bot API token (dash/underscore-safe)"
+# <bot_id 6-12 digits> ':' <35-char secret from A-Za-z0-9_-> (default rule omits - and _)
+# No keywords: the rule always runs so a token is caught even without "telegram" nearby.
+regex = '''[0-9]{6,12}:[A-Za-z0-9_-]{35}'''
+
+  [rules.allowlist]
+  description = "Ignore the SEC-001 redaction placeholder"
+  regexes = ['''REDACTED-ROTATE-VIA-BOTFATHER''']
