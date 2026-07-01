@@ -41,20 +41,20 @@ installed with `npm` when it is built.
 ## How to use
 
 Everything happens by chatting with Claude Code. Each skill can be used two ways: type its name as a
-slash command, like `/make-bot`, or just describe what you want and Claude picks the right skill. So
+slash command, like `/make-bot`, or just describe what you want and Botter picks the right skill. So
 "I want a bot that posts a daily standup reminder" and `/make-bot` reach the same place.
 
 A first bot, start to finish:
 
 1. **Build it.** Type `/make-bot` and describe what you want, for example: "a Discord bot that posts
-   good morning in the general channel every day at 9am." Claude confirms the platform, suggests the
+   good morning in the general channel every day at 9am." Botter confirms the platform, suggests the
    simplest shape and a name, and builds the bot under `bots/`.
 
-2. **Go live.** Claude walks you through the one or two manual steps, like creating a webhook and
+2. **Go live.** Botter walks you through the one or two manual steps, like creating a webhook and
    copying its URL, or making a bot in BotFather. When you paste the secret back, it is written into
    the bot's `.env` for you. You never edit code or config by hand.
 
-3. **Start it.** Claude gives you the exact command, `npm start`, run from inside the bot's folder.
+3. **Start it.** Botter gives you the exact command, `npm start`, run from inside the bot's folder.
    The bot is live while that window stays open.
 
 4. **See it work now.** Type `/test-bot` to fire the bot once immediately, instead of waiting for its
@@ -68,11 +68,13 @@ From there, other skills cover editing, checking, keeping it running, and handin
 Botter is built entirely from skills. The main ones:
 
 **Make and change bots**
+
 - `/make-bot` — build a new bot from a plain description.
 - `/edit-bot` — change a bot you already made.
 - `/remove-bot` — delete a bot and its leftover credential safely.
 
 **Run and check**
+
 - `/test-bot` — fire a bot once now to see it work.
 - `/check-bot` — figure out why a bot is not working and how to fix it.
 - `/list-bots` — show every bot you have and which are running.
@@ -80,6 +82,7 @@ Botter is built entirely from skills. The main ones:
 - `/rotate-secret` — replace a bot's token or webhook URL safely.
 
 **Keep running and hand off**
+
 - `/keep-running` — keep a bot running in the background on your Windows PC.
 - `/deploy-to-cloud` — put a bot on your own managed cloud host so it runs 24/7.
 - `/deploy-to-host` — write a deploy guide for running a bot on an always-on server.
